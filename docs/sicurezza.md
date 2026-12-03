@@ -1,0 +1,25 @@
+# Sicurezza
+
+VManager custodisce le credenziali dei tuoi server, quindi la sicurezza è parte del progetto.
+
+| Tema | Come funziona |
+|---|---|
+| **Archivio cifrato** | Un solo file `.vmcfg`. I dati sono cifrati con **AES-256-GCM**; la chiave dati è protetta per ogni utente con una chiave derivata dalla sua password (**scrypt**). Nessuna password o chiave sta in chiaro su disco. |
+| **Accesso ricordato** | Se lasci la spunta «Mantieni l'accesso», nome utente e password sono salvati protetti da Windows (DPAPI): leggibili solo dallo stesso utente di Windows su quel PC. Scadono dopo 48 ore senza usare il programma o con «Esci». |
+| **Più utenti** | Ogni utente ha nome e password propri. Tutti vedono gli stessi host; lo storico registra chi ha fatto cosa. |
+| **Identità dei server** | Alla prima connessione l'app mostra l'impronta SSH o del certificato TLS e chiede di confermarla. Se cambia, avvisa e si ferma. |
+| **Nessuna scansione di rete** | L'app si collega solo agli host che aggiungi tu. |
+| **Comandi sicuri** | I valori inseriti (percorsi, testo da inviare alle VM, identificativi) non vengono mai incollati in un comando: viaggiano come dati o vengono validati e quotati. |
+| **Altri utenti Windows** | L'app legge e comanda solo le VM degli utenti con cui colleghi l'host. Non legge i profili degli altri utenti e non crea attività pianificate per agire al posto loro, anche se l'utente collegato è amministratore. |
+| **Schermo in tempo reale** | Sull'host parte un solo programma che si aggancia alla VM tramite l'interfaccia di VirtualBox. Comunica attraverso una porta locale (solo 127.0.0.1) raggiunta con l'SSH già in uso; la prima riga è una parola d'ordine casuale diversa a ogni sessione. Nessuna immagine viene salvata su disco. I comandi di tastiera e mouse accettati sono solo quelli previsti (codici dei tasti e coordinate), tutto il resto viene scartato. |
+| **Schermo del computer host** | Solo su richiesta e con conferma. Il programma parte nella sessione dell'utente collegato, senza privilegi elevati, tramite un'attività pianificata; il suo testo sta in una cartella modificabile solo dagli amministratori. Mostra sempre sul computer un avviso con «Interrompi». Con SSH comunica solo su una porta locale (127.0.0.1) raggiunta dal collegamento stesso, con una parola d'ordine usata una volta sola, e nessuna immagine viene salvata. Con WinRM l'ultima immagine e i comandi passano da una cartella leggibile solo da quell'utente e dagli amministratori, e vengono cancellati alla chiusura. Usalo solo su computer di cui sei responsabile e informa chi li usa. |
+| **Aggiornamenti** | Download solo da GitHub via HTTPS, con verifica SHA-256 e conferma dell'utente. Vedi [aggiornamenti.md](aggiornamenti.md). |
+| **Telemetria** | Nessuna. L'unica richiesta verso Internet è il controllo della versione su GitHub. |
+
+## Cose da sapere
+
+- Se l'unico utente dimentica la password **non si recupera nulla**: tieni almeno due utenti o una copia esportata.
+- Il file `.vmcfg` non va mai pubblicato.
+- L'`.exe` non è firmato digitalmente: Windows SmartScreen può mostrare un avviso al primo avvio.
+
+Per segnalare un problema di sicurezza apri una *Security advisory* privata dalla pagina del repository.
