@@ -12,12 +12,13 @@ Programma portatile per Windows (un solo `.exe`) che gestisce le VM di più host
 
 ## Indice
 
-[Cosa fa](#cosa-fa) · [Primo avvio e accesso](#primo-avvio-e-accesso) · [Tutorial](#tutorial) · [Aggiungere un host](#aggiungere-un-host) · [Comandare le VM](#comandare-le-vm) · [Configurare una VM](#configurare-una-vm) · [Monitoraggio](#monitoraggio) · [Schermo, tastiera e mouse](#schermo-tastiera-e-mouse) · [Desktop remoto](#desktop-remoto-rdp) · [Schermo del computer host](#schermo-del-computer-host) · [Tema chiaro e scuro](#tema-chiaro-e-scuro) · [Installazione](#installazione) · [Aggiornamenti](#aggiornamenti) · [Sicurezza](#sicurezza) · [Documentazione](#documentazione)
+[Cosa fa](#cosa-fa) · [Primo avvio e accesso](#primo-avvio-e-accesso) · [Tutorial](#tutorial) · [Aggiungere un host](#aggiungere-un-host) · [Comandare le VM](#comandare-le-vm) · [Nuova macchina virtuale](#nuova-macchina-virtuale) · [Configurare una VM](#configurare-una-vm) · [Monitoraggio](#monitoraggio) · [Schermo, tastiera e mouse](#schermo-tastiera-e-mouse) · [Desktop remoto](#desktop-remoto-rdp) · [Schermo del computer host](#schermo-del-computer-host) · [Tema chiaro e scuro](#tema-chiaro-e-scuro) · [Installazione](#installazione) · [Aggiornamenti](#aggiornamenti) · [Sicurezza](#sicurezza) · [Documentazione](#documentazione)
 
 ## Cosa fa
 
 - Elenca le VM (accese e spente) degli host che aggiungi a mano. Non scansiona la rete.
 - Avvio, pausa e ripresa (VirtualBox), riavvio, spegnimento ACPI e spegnimento forzato per le VM che non rispondono.
+- **Nuova macchina virtuale** sugli host VirtualBox, con i passi di VirtualBox: anche con installazione automatica, scegliendo ISO e dischi dalle cartelle dell'host o dal proprio PC. Si possono anche aggiungere VM esistenti e importare appliance `.ova`/`.ovf`.
 - Configurazione delle VM VirtualBox: memoria, processori, rete e dischi, con cursori che mostrano quanto il computer host può davvero dare.
 - Desktop remoto dentro l'app, quando il computer o la VM lo ha attivo.
 - Monitoraggio di CPU, RAM, disco e rete, per host e per singola VM, con grafici in tempo reale.
@@ -69,6 +70,38 @@ Prima di aggiornare, la finestra «Aggiornamento disponibile» spiega in parole 
 Selezionando una VM compaiono a destra le sue risorse, l'indirizzo IP (uno solo: il primo della scheda di rete, o quello scritto a mano), il sistema operativo e lo storico delle operazioni. In alto ci sono i comandi, con icone colorate: avvia (verde), pausa (viola), riprendi (verde), spegni (rosso), riavvia (blu), spegni forzato (arancione). «Pausa» e «Riprendi» sono quelli di VirtualBox: la VM si ferma dov'è senza spegnersi e poi riparte dallo stesso punto.
 
 ![Dettagli di una VM](docs/screenshots/10-risorse-vm.png)
+
+## Nuova macchina virtuale
+
+Il pulsante **Nuova VM** (accanto ad «Aggiungi host») compare quando c'è almeno un host VirtualBox. I passi sono quelli di VirtualBox: **nome e sistema operativo**, **installazione automatica**, **hardware**, **disco fisso**, **riepilogo**.
+
+![Menu Nuova VM](docs/screenshots/34-nuova-vm-menu.png)
+
+![Nuova VM: nome e sistema](docs/screenshots/35-nuova-vm-nome.png)
+
+L'immagine ISO (come un disco esistente) si sceglie **sfogliando le cartelle del computer host**, oppure **dal proprio PC**: in questo caso VManager la copia sull'host, mostra l'avanzamento e la riusa le volte successive.
+
+![Sfogliare le cartelle dell'host](docs/screenshots/36-sfoglia-host.png)
+
+Se la ISO lo permette, il sistema si può **installare da solo**, indicando utente, password e nome del computer. L'installazione automatica si può sempre saltare.
+
+![Nuova VM: installazione automatica](docs/screenshots/37-nuova-vm-automatica.png)
+
+![Nuova VM: hardware](docs/screenshots/38-nuova-vm-hardware.png)
+
+![Nuova VM: disco fisso](docs/screenshots/39-nuova-vm-disco.png)
+
+![Nuova VM: riepilogo](docs/screenshots/40-nuova-vm-riepilogo.png)
+
+Copie e creazioni lunghe vanno avanti in sottofondo, con avanzamento e annullamento: se qualcosa va storto, quello che era stato creato a metà viene tolto.
+
+![Avanzamento](docs/screenshots/41-avanzamento.png)
+
+Dallo stesso pulsante si può **aggiungere una VM che esiste già** (file `.vbox`) o **importare un'appliance** `.ova`/`.ovf`, dall'host o dal proprio PC.
+
+![Aggiungere una VM esistente](docs/screenshots/42-aggiungi-vm.png)
+
+![Importare un'appliance](docs/screenshots/43-importa.png)
 
 ## Configurare una VM
 

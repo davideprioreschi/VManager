@@ -20,6 +20,10 @@ Con la spunta **«Mantieni l'accesso»** (attiva di default) la password si inse
 
 L'accesso ricordato è protetto da Windows e vale solo per lo stesso utente di Windows su quel computer: se copi l'exe e il file `.vmcfg` su un altro PC, lì la password si inserisce una volta sola.
 
+## Un solo VManager alla volta
+
+Lo stesso file `.vmcfg` si usa con **un solo VManager aperto**. Se è già aperto (una seconda finestra sullo stesso PC, o un altro PC che lo legge da una cartella condivisa), compare il messaggio «Questo file di configurazione è già aperto in un altro VManager»: chiudi l'altro e riprova. Serve a evitare che le modifiche di uno cancellino quelle dell'altro. Mentre il file è aperto, accanto compare un piccolo file `.vmcfg.lock`.
+
 ## Più utenti dentro VManager
 
 Ogni persona entra con **il proprio nome utente e la propria password**. Tutti gli utenti sono uguali e vedono gli stessi host e le stesse VM; nello storico delle operazioni compare **chi ha fatto cosa**.
@@ -94,6 +98,56 @@ Crea un token API (Datacenter › Permessi › Token API). Per vedere le VM bast
 
 Di ogni VM si vede **un solo indirizzo IP**: il primo della sua scheda di rete (le reti interne al sistema, come quelle di Docker, non compaiono). Viene letto da VirtualBox Guest Additions, da VMware Tools o dal guest agent di Proxmox; quello scritto a mano in «Impostazioni VM» ha la precedenza. Una VM spenta non ha IP.
 
+## Nuova macchina virtuale
+
+Vale per gli host **VirtualBox**. Premi **Nuova VM** (accanto ad «Aggiungi host») e scegli la voce che ti serve. Se l'host ha più utenti, scegli anche con quale: la macchina comparirà nel VirtualBox di quell'utente.
+
+### Creare una macchina
+
+1. **Nome e sistema**: nome, cartella, immagine ISO, tipo e versione del sistema operativo. Scegliendo la ISO, VManager prova a riconoscere il sistema e imposta i valori consigliati.
+2. **Installazione automatica** (se la ISO lo permette): utente, password, nome del computer, dominio, lingua; per Windows anche edizione e codice prodotto. Con «Salta l'installazione automatica» installi tu dallo schermo.
+3. **Hardware**: memoria, processori (con le zone verde, arancione e rossa), EFI e rete. Con la **scheda con bridge** la VM ha un suo indirizzo in rete, utile per il Desktop remoto.
+4. **Disco fisso**: uno nuovo (VDI, VHD o VMDK), uno che esiste già, oppure nessuno.
+5. **Riepilogo**: controlli e crei; se vuoi, la VM si avvia subito in sottofondo.
+
+![Nuova VM: nome e sistema](screenshots/35-nuova-vm-nome.png)
+
+![Nuova VM: installazione automatica](screenshots/37-nuova-vm-automatica.png)
+
+![Nuova VM: hardware](screenshots/38-nuova-vm-hardware.png)
+
+![Nuova VM: disco fisso](screenshots/39-nuova-vm-disco.png)
+
+![Nuova VM: riepilogo](screenshots/40-nuova-vm-riepilogo.png)
+
+### Scegliere i file: dall'host o dal tuo PC
+
+- **Sfoglia l'host…** mostra dischi, cartelle e sottocartelle del computer host, con scorciatoie a Cartella utente, Download, Macchine virtuali e Copie di VManager. Puoi anche scrivere il percorso.
+- **Dal mio PC…** apre la finestra di Windows: il file viene copiato sull'host, nella cartella `VManager` del profilo dell'utente. Una ISO già copiata viene riusata. La velocità dipende dalla rete; con un host collegato in WinRM la copia è più lenta che con SSH.
+- Le copie fatte da VManager si eliminano da «Copie di VManager», se nessuna VM le sta usando. Gli altri file dell'host non si possono cancellare da qui.
+
+![Sfogliare le cartelle dell'host](screenshots/36-sfoglia-host.png)
+
+### Durante il lavoro
+
+Puoi continuare a usare VManager: nella barra in basso vedi a che punto è, e cliccandola puoi annullare. Su ogni host si fa un lavoro alla volta. **Non chiudere il programma** finché non ha finito (te lo chiede prima di chiudersi). Se la creazione si ferma a metà, viene tolto quello che era stato creato; dischi e immagini che esistevano già non vengono toccati. VManager **non sovrascrive mai** un file dell'host: se dove andrebbe il disco c'è già qualcosa, lo dice e si ferma. Se non può essere certo che un disco tuo sia stato scollegato (per esempio perché è caduta la rete), toglie la VM incompleta dall'elenco ma lascia i file sull'host.
+
+![Avanzamento](screenshots/41-avanzamento.png)
+
+### Aggiungere una VM esistente o importare un'appliance
+
+- **Aggiungi una VM esistente**: scegli il file `.vbox`. Dal tuo PC vengono copiati anche i suoi dischi, che devono stare nella cartella della VM; la VM deve essere spenta (non «salvata»).
+- **Importa un'appliance**: file `.ova` o `.ovf`. Puoi cambiare nome, memoria e processori; se c'è un contratto di licenza va accettato. Per un `.ova` del tuo PC premi prima «Copia e leggi».
+
+![Aggiungere una VM esistente](screenshots/42-aggiungi-vm.png)
+
+![Importare un'appliance](screenshots/43-importa.png)
+
+### Da sapere
+
+- Dopo un'installazione automatica conviene **cambiare la password**: VirtualBox prepara i file di installazione nella cartella della VM e per alcuni sistemi (per esempio Windows) la contengono.
+- Se sul computer host è attivo **Hyper-V**, VirtualBox funziona in modalità ridotta: l'installazione è più lenta e, se resta con lo schermo nero, conviene creare la VM con **1 processore** e aumentarli dopo. VManager te lo segnala nel passo Hardware.
+
 ## Portare tutto su un altro PC
 
 1. **Copia il programma insieme al file `vmanager.vmcfg`.** Sull'altro PC entri con il tuo nome utente e la tua password e trovi tutto già configurato, utenti compresi.
@@ -127,6 +181,7 @@ Get-ScheduledTask -TaskName 'VManager-*' | Unregister-ScheduledTask -Confirm:$fa
 - VirtualBox: il riavvio è «spegnimento normale + nuovo avvio» (VirtualBox non ha un riavvio ordinato universale).
 - Una VM VirtualBox viene avviata **senza finestra** (in background).
 - Proxmox e vSphere: provati con simulatori, non con sistemi veri.
+- Nuova VM, aggiunta e importazione: solo per host VirtualBox.
 - Si vedono solo le VM degli utenti con cui colleghi l'host, anche se l'utente è amministratore: per quelle di un altro utente Windows aggiungi all'host la sua credenziale.
 
 ## Dimensione del testo e tema
@@ -179,6 +234,7 @@ Da sapere:
 - sul computer controllato compare sempre un riquadro rosso «un amministratore sta vedendo e controllando questo schermo», con **Interrompi**;
 - serve che qualcuno abbia fatto l'accesso a Windows su quel computer;
 - la schermata di blocco e le richieste di amministratore (UAC) sono protette da Windows: non si vedono e non si comandano;
+- se lo stesso schermo viene aperto da un secondo collegamento, il primo si chiude e dice il perché; alla chiusura nessun tasto resta premuto sul computer;
 - le finestre aperte «come amministratore» si vedono ma non ricevono mouse e tastiera;
 - funziona sia con **SSH** sia con **WinRM**. Con SSH è più fluido (un comando fa il giro in qualche centesimo di secondo); con WinRM le immagini e i comandi viaggiano a giri di circa mezzo secondo.
 
@@ -226,7 +282,7 @@ Poi usi utente e password di un amministratore del PC. Se l'utente è un amminis
 New-ItemProperty HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System -Name LocalAccountTokenFilterPolicy -Value 1 -PropertyType DWord -Force
 ```
 
-La porta è la 5985 (HTTP, con cifratura NTLM del contenuto) oppure la 5986 (HTTPS). Per i computer Linux, o Windows con OpenSSH, resta disponibile **SSH**.
+La porta è la 5985 (HTTP, con cifratura NTLM del contenuto) oppure la 5986 (HTTPS). Sulla 5986, se il certificato del PC non è riconosciuto da Windows, alla prova del collegamento VManager ti mostra la sua impronta e chiede di confermarla; la password parte solo dopo. Gli host sulla 5986 aggiunti con versioni precedenti vanno confermati una volta da «Modifica host». Per i computer Linux, o Windows con OpenSSH, resta disponibile **SSH**.
 
 Se il PC chiude la connessione WinRM perché è rimasta ferma (Windows lo fa dopo circa due minuti; VPN e router anche prima), VManager ne apre una nuova da solo. Se la connessione cade **mentre** un comando è in corso, il comando non viene ripetuto: compare un avviso e conviene controllare lo stato della VM prima di riprovare. Nelle versioni fino alla 1.11.1 la caduta si presentava come errore «Bad HTTP response… 400».
 
