@@ -103,6 +103,14 @@ Dallo stesso pulsante si può **aggiungere una VM che esiste già** (file `.vbox
 
 ![Importare un'appliance](docs/screenshots/43-importa.png)
 
+## Salva stato, scarta stato e reset
+
+Come in VirtualBox (host VirtualBox): **Salva stato** chiude la VM conservando tutto com'è, e con «Avvia» riparte da dove era; **Scarta lo stato salvato** la fa tornare spenta; **Reset** riavvia di colpo una VM bloccata.
+
+![Spegnere: normale, salva lo stato o forzato](docs/screenshots/50-spegni-scelta.png)
+
+![VM con lo stato salvato](docs/screenshots/51-stato-salvato.png)
+
 ## Backup con il tuo script
 
 Il pulsante **Backup** esegue, quando lo premi tu, uno **script scritto da te** (PowerShell, Python o `.bat`; `.sh` sugli host Linux) che sta **sul computer host o sul tuo PC**. Niente di programmato. Il backup si fa a VM spenta: se è accesa, dopo la tua conferma viene spenta in modo ordinato e poi riaccesa. Vedi in diretta quello che lo script scrive.

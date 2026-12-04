@@ -148,6 +148,22 @@ Puoi continuare a usare VManager: nella barra in basso vedi a che punto è, e cl
 - Dopo un'installazione automatica conviene **cambiare la password**: VirtualBox prepara i file di installazione nella cartella della VM e per alcuni sistemi (per esempio Windows) la contengono.
 - Se sul computer host è attivo **Hyper-V**, VirtualBox funziona in modalità ridotta: l'installazione è più lenta e, se resta con lo schermo nero, conviene creare la VM con **1 processore** e aumentarli dopo. VManager te lo segnala nel passo Hardware.
 
+## Salva stato, scarta stato e reset
+
+Valgono per gli host **VirtualBox**.
+
+- **Salva stato** (il dischetto nella barra, oppure «Salva lo stato» nella finestra «Spegni»): la VM viene chiusa scrivendo sul computer host quello che ha in memoria. Lo stato diventa **Sospesa**, la VM non occupa processore né memoria, e con **Avvia** riparte da dove era, con i programmi aperti. Si può fare anche da una VM in pausa. Con molta memoria può volerci qualche minuto.
+- **Scarta lo stato salvato** (nel pannello a destra di una VM sospesa): la sessione salvata viene buttata e la VM risulta **spenta**. Il lavoro non salvato va perso, i dischi non vengono toccati. Serve anche per poter cambiare la configurazione.
+- **Reset** (accanto a «Riavvia»): la VM riparte subito da capo, come premendo il tasto reset. Il suo sistema non viene avvisato: usalo per una VM bloccata. A differenza di «Spegni forzato», resta accesa.
+
+![Finestra Spegni](screenshots/50-spegni-scelta.png)
+
+![VM sospesa](screenshots/51-stato-salvato.png)
+
+![Scartare lo stato salvato](screenshots/52-scarta-stato.png)
+
+![Reset](screenshots/53-reset.png)
+
 ## Backup di una macchina virtuale
 
 VManager non ha un suo formato di backup e **non programma niente**: esegue il **tuo script**, quando premi il pulsante, a macchina virtuale spenta.
