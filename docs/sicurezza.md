@@ -8,7 +8,8 @@ VManager custodisce le credenziali dei tuoi server, quindi la sicurezza è parte
 | **Accesso ricordato** | Se lasci la spunta «Mantieni l'accesso», nome utente e password sono salvati protetti da Windows (DPAPI): leggibili solo dallo stesso utente di Windows su quel PC. Scadono dopo 48 ore senza usare il programma o con «Esci». |
 | **Un programma per file** | Mentre un file `.vmcfg` è aperto, un secondo VManager non può aprirlo: le modifiche non si sovrascrivono a vicenda. |
 | **Più utenti** | Ogni utente ha nome e password propri. Tutti vedono gli stessi host; lo storico registra chi ha fatto cosa. |
-| **Identità dei server** | Alla prima connessione l'app mostra l'impronta SSH o del certificato TLS (Proxmox, vSphere, WinRM sulla porta 5986) e chiede di confermarla. Se cambia, avvisa e si ferma. |
+| **Identità dei server** | Alla prima connessione l'app mostra l'impronta SSH o del certificato TLS (WinRM sulla porta 5986) e chiede di confermarla. Se cambia, avvisa e si ferma. |
+| **Questo PC** | Le VM del computer su cui gira VManager si gestiscono senza password e senza rete: i comandi partono con l'utente Windows che ha aperto il programma, che vede solo le proprie VM. Chi può aprire VManager su quel computer e con quell'utente Windows può comandarle. |
 | **Nessuna scansione di rete** | L'app si collega solo agli host che aggiungi tu. |
 | **Comandi sicuri** | I valori inseriti (percorsi, testo da inviare alle VM, identificativi) non vengono mai incollati in un comando: viaggiano come dati o vengono validati e quotati. |
 | **Altri utenti Windows** | L'app legge e comanda solo le VM degli utenti con cui colleghi l'host. Non legge i profili degli altri utenti e non crea attività pianificate per agire al posto loro, anche se l'utente collegato è amministratore. |

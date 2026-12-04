@@ -4,7 +4,7 @@
 
 <p align="center">Tutte le tue macchine virtuali in un'unica finestra: avvio, monitoraggio e schermo, senza aprire dieci programmi.</p>
 
-Programma portatile per Windows (un solo `.exe`) che gestisce le VM di più host: VirtualBox (WinRM o SSH), Proxmox VE e VMware vSphere. Interfaccia in italiano, chiara o scura, pensata per essere semplice.
+Programma portatile per Windows (un solo `.exe`) che gestisce le macchine virtuali **VirtualBox**: quelle del tuo PC e quelle di altri computer (WinRM o SSH). Interfaccia in italiano, chiara o scura, pensata per essere semplice.
 
 ![Elenco delle VM](docs/screenshots/02-elenco.png)
 
@@ -12,11 +12,11 @@ Programma portatile per Windows (un solo `.exe`) che gestisce le VM di più host
 
 ## Indice
 
-[Cosa fa](#cosa-fa) · [Primo avvio e accesso](#primo-avvio-e-accesso) · [Tutorial](#tutorial) · [Aggiungere un host](#aggiungere-un-host) · [Comandare le VM](#comandare-le-vm) · [Nuova macchina virtuale](#nuova-macchina-virtuale) · [Configurare una VM](#configurare-una-vm) · [Monitoraggio](#monitoraggio) · [Schermo, tastiera e mouse](#schermo-tastiera-e-mouse) · [Desktop remoto](#desktop-remoto-rdp) · [Schermo del computer host](#schermo-del-computer-host) · [Tema chiaro e scuro](#tema-chiaro-e-scuro) · [Installazione](#installazione) · [Aggiornamenti](#aggiornamenti) · [Sicurezza](#sicurezza) · [Documentazione](#documentazione)
+[Cosa fa](#cosa-fa) · [Primo avvio e accesso](#primo-avvio-e-accesso) · [Tutorial](#tutorial) · [Questo PC](#questo-pc) · [Aggiungere un host](#aggiungere-un-host) · [Comandare le VM](#comandare-le-vm) · [Nuova macchina virtuale](#nuova-macchina-virtuale) · [Configurare una VM](#configurare-una-vm) · [Monitoraggio](#monitoraggio) · [Schermo, tastiera e mouse](#schermo-tastiera-e-mouse) · [Desktop remoto](#desktop-remoto-rdp) · [Schermo del computer host](#schermo-del-computer-host) · [Tema chiaro e scuro](#tema-chiaro-e-scuro) · [Installazione](#installazione) · [Aggiornamenti](#aggiornamenti) · [Sicurezza](#sicurezza) · [Documentazione](#documentazione)
 
 ## Cosa fa
 
-- Elenca le VM (accese e spente) degli host che aggiungi a mano. Non scansiona la rete.
+- Mostra subito le VM VirtualBox del **tuo PC** e quelle (accese e spente) degli host che aggiungi a mano. Non scansiona la rete.
 - Avvio, pausa e ripresa (VirtualBox), riavvio, spegnimento ACPI e spegnimento forzato per le VM che non rispondono.
 - **Nuova macchina virtuale** sugli host VirtualBox, con i passi di VirtualBox: anche con installazione automatica, scegliendo ISO e dischi dalle cartelle dell'host o dal proprio PC. Si possono anche aggiungere VM esistenti e importare appliance `.ova`/`.ovf`.
 - Configurazione delle VM VirtualBox: memoria, processori, rete e dischi, con cursori che mostrano quanto il computer host può davvero dare.
@@ -59,11 +59,21 @@ Prima di aggiornare, la finestra «Aggiornamento disponibile» spiega in parole 
 
 ![Aggiornamento disponibile con le novità](docs/screenshots/22-aggiornamento-disponibile.png)
 
+## Questo PC
+
+Il computer su cui usi VManager è **già in elenco** come «Questo PC», senza aggiungere niente e senza password: se ha VirtualBox, le sue macchine virtuali si comandano, si configurano e si monitorano come le altre. Se VirtualBox non c'è, o non ha VM, «Questo PC» compare lo stesso con l'avviso che non ci sono VM.
+
+![Le VM di questo PC](docs/screenshots/54-questo-pc.png)
+
+![Questo PC senza VM](docs/screenshots/55-questo-pc-vuoto.png)
+
 ## Aggiungere un host
 
-«Aggiungi host» guida in tre passi: tipo di host, indirizzo e credenziali, controllo del collegamento. Un host Windows si raggiunge con utente e password del PC (WinRM) oppure con SSH; Linux, Proxmox e vSphere con le loro credenziali. La prima volta l'app mostra l'impronta del server da confermare.
+Serve per gli **altri** computer con VirtualBox. «Aggiungi host» chiede indirizzo e credenziali e prova il collegamento: un computer Windows si raggiunge con utente e password del PC (WinRM) oppure con SSH, uno Linux con SSH. La prima volta con SSH l'app mostra l'impronta del computer da confermare.
 
-![Aggiungere un host](docs/screenshots/06-aggiungi-host.png)
+![Aggiungere un host](docs/screenshots/07-aggiungi-host-dati.png)
+
+![Conferma dell'identità](docs/screenshots/06-aggiungi-host.png)
 
 ## Comandare le VM
 

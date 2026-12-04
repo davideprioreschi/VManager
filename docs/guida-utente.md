@@ -49,13 +49,25 @@ Sono gli utenti e le password che l'app usa per **collegarsi** agli host e alle 
 
 Un host **VirtualBox** può avere **più credenziali**: ogni utente del computer ha le sue VM, quindi scegliendo più credenziali vedi nello stesso albero le VM di tutti, e ogni comando parte con l'utente giusto. Se una credenziale non funziona (password errata) le VM delle altre restano visibili e l'app avvisa con un riquadro arancione.
 
-## Aggiungere un host (3 passi)
+## Questo PC
 
-Premi **Aggiungi host**.
+Il computer su cui stai usando VManager compare da solo tra gli host, con il nome «**Questo PC**»: non si aggiunge, non chiede password e non si può eliminare.
 
-1. **Scegli il tipo:** VirtualBox, VMware vSphere/ESXi oppure Proxmox VE.
-2. **Indirizzo e credenziali:** scrivi indirizzo e porta, poi spunta le credenziali da usare o creane una con «Nuova credenziale».
-3. **«Prova il collegamento».** Se va bene vedi, utente per utente, le VM trovate (comprese quelle spente) e premi **Salva host**.
+- Se ha **VirtualBox**, vedi le VM dell'utente Windows con cui hai aperto VManager e le usi come le altre: avvio e spegnimento, stato salvato, configurazione, nuova VM, backup, eliminazione, schermo e monitoraggio. Per scegliere ISO, dischi e script c'è un solo «Sfoglia questo PC…».
+- Se VirtualBox **non è installato**, o non ci sono VM, «Questo PC» compare lo stesso con la scritta «Non ci sono VM nella lista».
+
+![Le VM di questo PC](screenshots/54-questo-pc.png)
+
+![Questo PC senza VM](screenshots/55-questo-pc-vuoto.png)
+
+## Aggiungere un host
+
+Serve per gli **altri** computer con VirtualBox. Premi **Aggiungi host**.
+
+1. **Indirizzo e credenziali:** scrivi indirizzo e porta, poi spunta le credenziali da usare o creane una con «Nuova credenziale».
+2. **«Prova il collegamento».** Se va bene vedi, utente per utente, le VM trovate (comprese quelle spente) e premi **Salva host**.
+
+![Aggiungere un host](screenshots/07-aggiungi-host-dati.png)
 
 La prima volta l'app mostra l'**impronta di identità** dell'host (chiave SSH o certificato) e chiede se ti fidi. Se confermi, la ricorda e ti avvisa se in futuro cambia.
 
@@ -78,25 +90,19 @@ Ogni utente Windows ha il proprio VirtualBox: per vedere le VM di più utenti se
 
 Serve il server SSH (`sudo apt install openssh-server`) e VirtualBox installato per l'utente con cui ti colleghi.
 
-### VMware
-
-Sono supportati **vCenter ed ESXi** (API ufficiale VMware). **VMware Workstation non è supportato.** Con la licenza gratuita di ESXi l'elenco funziona, ma i comandi possono essere negati da VMware.
-
-### Proxmox
-
-Crea un token API (Datacenter › Permessi › Token API). Per vedere le VM basta `VM.Audit`; per i comandi serve anche `VM.PowerMgmt`. Nella credenziale l'utente è l'ID del token (`utente@pve!nome`) e la password è il suo segreto.
+VManager gestisce **solo VirtualBox**: il supporto a VMware e Proxmox è stato tolto perché non era mai stato provato su sistemi veri. Un host di quei tipi salvato da una versione precedente resta in elenco come «non gestito» e si può eliminare.
 
 ## Uso quotidiano
 
-- **Finestra:** come Esplora risorse. In alto il percorso (con frecce avanti/indietro) e la ricerca; sotto la **barra dei comandi** (Avvia, Spegni, Riavvia, Spegni forzato, Impostazioni VM) che agisce sulla VM selezionata; a sinistra l'albero (Accesso rapido, Host, Gestione); al centro la tabella (nome, stato, host, indirizzo IP, ultimo accesso, azioni); a destra l'**ispettore** con le schede Riepilogo, Backup e Operazioni; in basso la barra di stato.
+- **Finestra:** in alto la ricerca, «Nuova VM» e «Aggiungi host»; sotto la **barra dei comandi** che agisce sulla VM selezionata; a sinistra i filtri e gli host con le loro VM; al centro la tabella (nome, stato, host, indirizzo IP, ultimo accesso, azioni); a destra i dettagli con le schede Riepilogo e Operazioni; in basso la barra di stato.
 - **Tema chiaro e scuro:** menu utente › Tema scuro/Tema chiaro (di partenza segue Windows).
 - **Avvia / Riavvia / Spegni:** chiedono sempre conferma.
-- **Pausa / Riprendi** (solo VirtualBox): la VM si ferma dov'è, senza spegnersi, e riparte esattamente da lì. In pausa non risponde e la sua memoria resta occupata sull'host. Una VM in pausa si può anche spegnere con la forza.
+- **Pausa / Riprendi:** la VM si ferma dov'è, senza spegnersi, e riparte esattamente da lì. In pausa non risponde e la sua memoria resta occupata sull'host. Una VM in pausa si può anche spegnere con la forza.
 - **Spegnimento normale** (consigliato): chiede alla VM di spegnersi da sola. Durante l'attesa compare subito **«Forza lo spegnimento»** (per le VM che ignorano la richiesta, per esempio durante l'installazione di Windows); dopo 4 minuti l'operazione risulta fallita.
 - **Spegnimento forzato:** toglie subito la corrente alla VM, come staccare la spina. **I dati non salvati possono andare persi.** Disponibile sempre dai dettagli della VM e dalla finestra di spegnimento.
 - **Impostazioni VM (facoltative):** indirizzo IP della VM (se l'app non lo trova da sola, o se preferisci vederne un altro) e una credenziale per leggere l'**ultimo accesso** al suo sistema (VM Linux). Se non è disponibile l'app scrive «Non disponibile».
 
-Di ogni VM si vede **un solo indirizzo IP**: il primo della sua scheda di rete (le reti interne al sistema, come quelle di Docker, non compaiono). Viene letto da VirtualBox Guest Additions, da VMware Tools o dal guest agent di Proxmox; quello scritto a mano in «Impostazioni VM» ha la precedenza. Una VM spenta non ha IP.
+Di ogni VM si vede **un solo indirizzo IP**: il primo della sua scheda di rete (le reti interne al sistema, come quelle di Docker, non compaiono). Viene letto dalle VirtualBox Guest Additions; quello scritto a mano in «Impostazioni VM» ha la precedenza. Una VM spenta non ha IP.
 
 ## Nuova macchina virtuale
 
@@ -149,8 +155,6 @@ Puoi continuare a usare VManager: nella barra in basso vedi a che punto è, e cl
 - Se sul computer host è attivo **Hyper-V**, VirtualBox funziona in modalità ridotta: l'installazione è più lenta e, se resta con lo schermo nero, conviene creare la VM con **1 processore** e aumentarli dopo. VManager te lo segnala nel passo Hardware.
 
 ## Salva stato, scarta stato e reset
-
-Valgono per gli host **VirtualBox**.
 
 - **Salva stato** (il dischetto nella barra, oppure «Salva lo stato» nella finestra «Spegni»): la VM viene chiusa scrivendo sul computer host quello che ha in memoria. Lo stato diventa **Sospesa**, la VM non occupa processore né memoria, e con **Avvia** riparte da dove era, con i programmi aperti. Si può fare anche da una VM in pausa. Con molta memoria può volerci qualche minuto.
 - **Scarta lo stato salvato** (nel pannello a destra di una VM sospesa): la sessione salvata viene buttata e la VM risulta **spenta**. Il lavoro non salvato va perso, i dischi non vengono toccati. Serve anche per poter cambiare la configurazione.
@@ -277,9 +281,8 @@ Get-ScheduledTask -TaskName 'VManager-*' | Unregister-ScheduledTask -Confirm:$fa
 
 - VirtualBox: il riavvio è «spegnimento normale + nuovo avvio» (VirtualBox non ha un riavvio ordinato universale).
 - Una VM VirtualBox viene avviata **senza finestra** (in background).
-- Proxmox e vSphere: provati con simulatori, non con sistemi veri.
-- Nuova VM, aggiunta, importazione ed eliminazione: solo per host VirtualBox.
-- Backup: gli script sul tuo PC valgono per ogni host; quelli sul computer host solo per VirtualBox.
+- Solo VirtualBox. Sugli host Linux non è stato provato dal vivo.
+- «Questo PC»: si vedono le VM dell'utente Windows che ha aperto VManager.
 - Si vedono solo le VM degli utenti con cui colleghi l'host, anche se l'utente è amministratore: per quelle di un altro utente Windows aggiungi all'host la sua credenziale.
 
 ## Dimensione del testo e tema
