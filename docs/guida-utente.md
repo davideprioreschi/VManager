@@ -166,6 +166,7 @@ Da sapere:
 - l'indirizzo della VM deve essere raggiungibile dal tuo PC (per esempio con la scheda di rete «bridge»); se VirtualBox non lo rileva, scrivilo in «Impostazioni VM»;
 - come utente e password si usa la credenziale dell'host, o per una VM quella scelta in «Impostazioni VM»; l'app la passa direttamente al componente di Windows, senza scriverla da nessuna parte. Se manca, VManager mostra la propria schermata di accesso; la sessione compare solo quando l'accesso è riuscito, altrimenti si resta nella schermata di accesso con il motivo. «Ricorda per questa VM» salva la credenziale soltanto dopo un accesso riuscito;
 - con lo stesso utente prende la sessione l'ultimo dispositivo che si collega, come in Desktop remoto: sull'altro compare «Sessione chiusa», con il pulsante per riprenderla (l'app non la riprende mai da sola);
+- se l'accesso è riuscito ma il computer remoto ha ancora lo schermo nero (succede mentre prepara il desktop), dopo pochi secondi VManager mostra la sessione così com'è, come fa Desktop remoto di Windows;
 - l'anteprima mostra la sessione Desktop remoto solo mentre è aperta: prima e dopo mostra il monitor della VM;
 - Desktop remoto non mostra lo schermo che ha davanti la persona: apre la sessione, e su un PC Windows chi lo sta usando vede la schermata di blocco;
 - **Windows Home non ha il server di Desktop remoto**: serve Windows Pro, Enterprise o Server.
