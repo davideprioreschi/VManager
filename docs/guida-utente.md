@@ -148,6 +148,28 @@ Puoi continuare a usare VManager: nella barra in basso vedi a che punto è, e cl
 - Dopo un'installazione automatica conviene **cambiare la password**: VirtualBox prepara i file di installazione nella cartella della VM e per alcuni sistemi (per esempio Windows) la contengono.
 - Se sul computer host è attivo **Hyper-V**, VirtualBox funziona in modalità ridotta: l'installazione è più lenta e, se resta con lo schermo nero, conviene creare la VM con **1 processore** e aumentarli dopo. VManager te lo segnala nel passo Hardware.
 
+## Eliminare una macchina virtuale
+
+Vale per gli host **VirtualBox**, con la VM **spenta o sospesa** (una VM accesa o in pausa va prima spenta). Selezionala e premi il **cestino** in alto, oppure quello sulla sua riga.
+
+1. **Scegli che cosa fare:**
+   - **Toglila solo dall'elenco**: sparisce da VirtualBox e da VManager, ma i file restano sull'host. Per rimetterla usa «Aggiungi una VM esistente».
+   - **Elimina anche i file dal computer host**: vengono cancellati i dischi virtuali, le istantanee, lo stato salvato e i file della VM. Vedi l'elenco dei dischi, con la dimensione e un avviso per quelli che stanno fuori dalla cartella della VM.
+2. **Sei veramente sicuro?** Una seconda finestra riassume che cosa succede. Il tasto già selezionato è «No, annulla», quindi premere Invio per sbaglio non elimina niente.
+
+![La scelta](screenshots/44-elimina-scelta.png)
+
+![La seconda conferma](screenshots/45-elimina-conferma.png)
+
+Da sapere:
+
+- I file cancellati **non finiscono nel cestino** e non si recuperano.
+- Le **immagini ISO** restano sempre. Anche gli altri file che hai messo tu nella cartella della VM restano, e VManager te lo dice.
+- Se un disco serve anche a un'altra VM (disco condiviso o **clone collegato**), i file non si possono cancellare: puoi solo togliere la VM dall'elenco.
+- Attenzione ai cloni collegati che avevi **già tolto dall'elenco** conservando i file: VirtualBox non li conosce più, quindi non possono essere protetti. Cancellando i file della VM di origine smetterebbero di funzionare.
+- Se i dischi cambiano mentre stai confermando, non viene cancellato niente e ti viene chiesto di ricontrollare.
+- L'operazione resta nello storico; in VManager si cancellano anche le «Impostazioni VM» di quella macchina.
+
 ## Portare tutto su un altro PC
 
 1. **Copia il programma insieme al file `vmanager.vmcfg`.** Sull'altro PC entri con il tuo nome utente e la tua password e trovi tutto già configurato, utenti compresi.
@@ -181,7 +203,7 @@ Get-ScheduledTask -TaskName 'VManager-*' | Unregister-ScheduledTask -Confirm:$fa
 - VirtualBox: il riavvio è «spegnimento normale + nuovo avvio» (VirtualBox non ha un riavvio ordinato universale).
 - Una VM VirtualBox viene avviata **senza finestra** (in background).
 - Proxmox e vSphere: provati con simulatori, non con sistemi veri.
-- Nuova VM, aggiunta e importazione: solo per host VirtualBox.
+- Nuova VM, aggiunta, importazione ed eliminazione: solo per host VirtualBox.
 - Si vedono solo le VM degli utenti con cui colleghi l'host, anche se l'utente è amministratore: per quelle di un altro utente Windows aggiungi all'host la sua credenziale.
 
 ## Dimensione del testo e tema

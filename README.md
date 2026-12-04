@@ -103,6 +103,14 @@ Dallo stesso pulsante si può **aggiungere una VM che esiste già** (file `.vbox
 
 ![Importare un'appliance](docs/screenshots/43-importa.png)
 
+## Eliminare una macchina virtuale
+
+Con la VM spenta, il **cestino** (in alto o sulla sua riga) permette, come in VirtualBox, di **toglierla solo dall'elenco** oppure di **cancellare anche i suoi file dal computer host**. Prima di cancellare vedi quali dischi sono coinvolti e confermi **due volte**. Se un disco serve anche a un'altra VM, i file non si toccano.
+
+![Eliminare una VM: la scelta](docs/screenshots/44-elimina-scelta.png)
+
+![Eliminare una VM: la seconda conferma](docs/screenshots/45-elimina-conferma.png)
+
 ## Configurare una VM
 
 Per le VM VirtualBox il pulsante **Configurazione** apre le impostazioni della macchina, divise in **Sistema**, **Rete** e **Archiviazione**.

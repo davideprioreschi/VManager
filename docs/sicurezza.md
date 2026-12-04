@@ -19,6 +19,7 @@ VManager custodisce le credenziali dei tuoi server, quindi la sicurezza è parte
 
 ## Cose da sapere
 
+- **Eliminare una VM:** serve una doppia conferma. I file li cancella VirtualBox, solo dopo aver controllato che nessun'altra VM registrata usi quei dischi e che siano ancora quelli mostrati; le immagini ISO e gli altri file della cartella restano. La cancellazione è definitiva.
 - **Nuova VM e copie sull'host:** dal tuo PC si copiano solo i file che scegli tu con la finestra di Windows, e da VManager si eliminano solo le copie fatte da VManager. La password dell'installazione automatica non viene salvata da VManager; VirtualBox però prepara i file di installazione nella cartella della VM, e per alcuni sistemi (per esempio Windows) la contengono: dopo l'installazione conviene cambiarla.
 - Se l'unico utente dimentica la password **non si recupera nulla**: tieni almeno due utenti o una copia esportata.
 - Il file `.vmcfg` non va mai pubblicato.
