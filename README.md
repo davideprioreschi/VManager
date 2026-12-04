@@ -103,6 +103,18 @@ Dallo stesso pulsante si può **aggiungere una VM che esiste già** (file `.vbox
 
 ![Importare un'appliance](docs/screenshots/43-importa.png)
 
+## Backup con il tuo script
+
+Il pulsante **Backup** esegue, quando lo premi tu, uno **script scritto da te** (PowerShell, Python o `.bat`; `.sh` sugli host Linux) che sta **sul computer host o sul tuo PC**. Niente di programmato. Il backup si fa a VM spenta: se è accesa, dopo la tua conferma viene spenta in modo ordinato e poi riaccesa. Vedi in diretta quello che lo script scrive.
+
+![Scegliere lo script](docs/screenshots/46-backup.png)
+
+![VM accesa: spegnimento con conferma](docs/screenshots/47-backup-vm-accesa.png)
+
+![Backup in corso](docs/screenshots/48-backup-in-corso.png)
+
+![Backup riuscito](docs/screenshots/49-backup-fatto.png)
+
 ## Eliminare una macchina virtuale
 
 Con la VM spenta, il **cestino** (in alto o sulla sua riga) permette, come in VirtualBox, di **toglierla solo dall'elenco** oppure di **cancellare anche i suoi file dal computer host**. Prima di cancellare vedi quali dischi sono coinvolti e confermi **due volte**. Se un disco serve anche a un'altra VM, i file non si toccano.

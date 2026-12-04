@@ -148,6 +148,65 @@ Puoi continuare a usare VManager: nella barra in basso vedi a che punto è, e cl
 - Dopo un'installazione automatica conviene **cambiare la password**: VirtualBox prepara i file di installazione nella cartella della VM e per alcuni sistemi (per esempio Windows) la contengono.
 - Se sul computer host è attivo **Hyper-V**, VirtualBox funziona in modalità ridotta: l'installazione è più lenta e, se resta con lo schermo nero, conviene creare la VM con **1 processore** e aumentarli dopo. VManager te lo segnala nel passo Hardware.
 
+## Backup di una macchina virtuale
+
+VManager non ha un suo formato di backup e **non programma niente**: esegue il **tuo script**, quando premi il pulsante, a macchina virtuale spenta.
+
+1. Seleziona la VM e premi **Backup**.
+2. Scegli lo script: **Sfoglia l'host…** (dischi e cartelle del computer host, solo VirtualBox) oppure **Dal mio PC…** (vale per ogni tipo di host). La scelta resta ricordata per quella VM.
+3. **Lo script gira dove si trova**: quello sull'host gira sull'host, quello sul PC gira sul PC.
+4. Premi **Esegui il backup**. Se la VM è accesa il pulsante diventa «Spegni ed esegui il backup»: dopo la conferma VManager la spegne in modo ordinato, esegue lo script e la riaccende. Lo spegnimento **non viene mai forzato**: se la VM non si spegne, lo script non parte.
+
+![Scegliere lo script](screenshots/46-backup.png)
+
+![VM accesa](screenshots/47-backup-vm-accesa.png)
+
+Mentre gira vedi quello che lo script scrive. Puoi mandarlo in sottofondo (barra in basso) o premere **Interrompi il backup**: lo script e i programmi che ha avviato vengono fermati.
+
+![Backup in corso](screenshots/48-backup-in-corso.png)
+
+![Backup riuscito](screenshots/49-backup-fatto.png)
+
+L'esito e l'uscita dello script restano nella scheda **Operazioni** della VM; in «Riepilogo» vedi l'ultimo backup.
+
+### Scrivere lo script
+
+Tipi accettati: `.ps1`, `.py`, `.bat`, `.cmd` (su Windows); `.sh`, `.py`, `.ps1` (host Linux). Per i `.py` serve Python installato sul computer dove girano. Lo script riceve queste variabili d'ambiente:
+
+| Variabile | Contenuto |
+|---|---|
+| `VM_NAME` | nome della VM |
+| `VM_ID` | identificativo della VM |
+| `VM_FOLDER` | cartella della VM sul computer host (host VirtualBox) |
+| `VM_CONFIG` | file di configurazione della VM (host VirtualBox) |
+| `HOST_NAME`, `HOST_ADDRESS` | nome e indirizzo dell'host |
+
+Esempio in PowerShell (script sull'host) che copia la cartella della VM:
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$dest = "E:\Backup\$env:VM_NAME\$(Get-Date -Format yyyy-MM-dd_HHmm)"
+New-Item -ItemType Directory -Force $dest | Out-Null
+Copy-Item -LiteralPath $env:VM_FOLDER -Destination $dest -Recurse
+"Copia completata in $dest"
+```
+
+La copia della cartella comprende solo i dischi che stanno al suo interno.
+
+- Il backup risulta **riuscito se lo script termina con codice 0**. In PowerShell un errore non ferma lo script e non cambia il codice: usa `$ErrorActionPreference = 'Stop'` oppure `exit 1`.
+- Con programmi come `robocopy`, che usano codici diversi da 0 anche quando va bene, chiudi lo script con `exit 0` o `exit 1` secondo il risultato.
+- Lo script gira **senza finestra** e non può fare domande: niente `Read-Host` o richieste di password.
+- Gira con i permessi dell'utente dell'host (o del tuo utente Windows, sul PC). Le unità di rete collegate dal tuo desktop in genere non sono visibili a uno script sull'host: usa il percorso di rete completo con le sue credenziali.
+- Uno script sul PC che deve toccare i file di una VM lavora da remoto: `VM_FOLDER` è un percorso del computer host.
+
+### Da sapere
+
+- Una VM **in pausa** va prima ripresa o spenta. Una VM sospesa (stato salvato) viene copiata così com'è.
+- Su ogni host si fa un lavoro alla volta (backup, copia o creazione).
+- Se cade il collegamento mentre lo script gira, VManager **non riaccende la VM**, perché lo script potrebbe essere ancora al lavoro sui suoi file: controlla e riaccendila tu.
+- **Non chiudere VManager** durante un backup: uscendo si ferma lo script, e una VM spenta per il backup resta spenta.
+- VManager non impedisce ad altri programmi o persone di accendere la VM sull'host durante il backup.
+
 ## Eliminare una macchina virtuale
 
 Vale per gli host **VirtualBox**, con la VM **spenta o sospesa** (una VM accesa o in pausa va prima spenta). Selezionala e premi il **cestino** in alto, oppure quello sulla sua riga.
@@ -204,6 +263,7 @@ Get-ScheduledTask -TaskName 'VManager-*' | Unregister-ScheduledTask -Confirm:$fa
 - Una VM VirtualBox viene avviata **senza finestra** (in background).
 - Proxmox e vSphere: provati con simulatori, non con sistemi veri.
 - Nuova VM, aggiunta, importazione ed eliminazione: solo per host VirtualBox.
+- Backup: gli script sul tuo PC valgono per ogni host; quelli sul computer host solo per VirtualBox.
 - Si vedono solo le VM degli utenti con cui colleghi l'host, anche se l'utente è amministratore: per quelle di un altro utente Windows aggiungi all'host la sua credenziale.
 
 ## Dimensione del testo e tema

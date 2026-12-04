@@ -19,6 +19,7 @@ VManager custodisce le credenziali dei tuoi server, quindi la sicurezza è parte
 
 ## Cose da sapere
 
+- **Backup:** VManager esegue solo lo script che scegli tu, solo quando premi il pulsante, con i permessi dell'utente dell'host o del tuo utente Windows. Controlla che cosa contiene prima di sceglierlo. Gli script PowerShell partono con `-ExecutionPolicy Bypass`, valido solo per quell'esecuzione: le impostazioni di Windows non vengono cambiate. L'uscita dello script resta nello storico, dentro il file cifrato: non far scrivere allo script delle password.
 - **Eliminare una VM:** serve una doppia conferma. I file li cancella VirtualBox, solo dopo aver controllato che nessun'altra VM registrata usi quei dischi e che siano ancora quelli mostrati; le immagini ISO e gli altri file della cartella restano. La cancellazione è definitiva.
 - **Nuova VM e copie sull'host:** dal tuo PC si copiano solo i file che scegli tu con la finestra di Windows, e da VManager si eliminano solo le copie fatte da VManager. La password dell'installazione automatica non viene salvata da VManager; VirtualBox però prepara i file di installazione nella cartella della VM, e per alcuni sistemi (per esempio Windows) la contengono: dopo l'installazione conviene cambiarla.
 - Se l'unico utente dimentica la password **non si recupera nulla**: tieni almeno due utenti o una copia esportata.
