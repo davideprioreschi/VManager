@@ -37,7 +37,9 @@ Se l'unico utente dimentica la password **non si recupera nulla**: tieni sempre 
 
 ## Tutorial
 
-Alla primissima apertura, dopo la creazione dell'utente, parte il tutorial completo: «Avanti», «Indietro», «Salta» (o le frecce ed Esc). Dopo un aggiornamento mostra **solo le funzioni nuove**; con sole correzioni non compare. Lo rivedi quando vuoi dal menu utente › «Rivedi il tutorial». Quello che hai già visto è ricordato per ogni utente di Windows su quel computer. Se usavi VManager prima della versione 1.11.0 non rifai tutto da capo.
+Alla primissima apertura, dopo la creazione dell'utente, parte il tutorial completo: «Avanti», «Indietro», «Salta» (o le frecce ed Esc). Dopo un aggiornamento mostra **solo le funzioni nuove**; con sole correzioni non compare. Lo rivedi quando vuoi dal menu utente › «Rivedi il tutorial»; con «**Ultime novità**», subito sotto, vedi solo i passi dell'ultima versione che ha portato funzioni nuove. Quello che hai già visto è ricordato per ogni utente di Windows su quel computer. Se usavi VManager prima della versione 1.11.0 non rifai tutto da capo.
+
+![Menu utente](screenshots/60-menu-utente.png)
 
 ![Tutorial](screenshots/32-tutorial-configurazione.png)
 

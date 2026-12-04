@@ -51,7 +51,9 @@ La **primissima volta** che apri VManager un tutorial ti accompagna per tutta la
 
 ![Tutorial: un pulsante evidenziato e spiegato](docs/screenshots/32-tutorial-configurazione.png)
 
-Dopo un aggiornamento **non si ricomincia da capo**: se la versione porta funzioni nuove, il tutorial mostra solo quelle; se sono correzioni e miglioramenti non compare. Si può rivedere tutto dal menu utente › «Rivedi il tutorial».
+Dopo un aggiornamento **non si ricomincia da capo**: se la versione porta funzioni nuove, il tutorial mostra solo quelle; se sono correzioni e miglioramenti non compare. Si può rivedere tutto dal menu utente › «Rivedi il tutorial», oppure la sola funzione più recente con «**Ultime novità**».
+
+![Menu utente](docs/screenshots/60-menu-utente.png)
 
 ![Tutorial delle sole novità](docs/screenshots/33-tutorial-novita.png)
 
