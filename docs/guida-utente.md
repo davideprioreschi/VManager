@@ -176,6 +176,35 @@ Un'istantanea fotografa la VM com'è in quel momento: dischi, impostazioni e, se
 
 Mentre un'istantanea si crea, si ripristina o si elimina, sulla VM non partono altri comandi, e chiudendo VManager viene chiesta conferma. Le istantanee **non sono un backup**: stanno sugli stessi dischi della VM.
 
+## Clonare ed esportare
+
+I due pulsanti sono nella scheda **Riepilogo** della VM selezionata.
+
+### Clona
+
+![Clonare una VM](screenshots/61-clona.png)
+
+- **Si parte da:** la situazione attuale (a VM spenta o sospesa) oppure un'istantanea, che si può clonare anche a VM accesa. Dalla scheda «Istantanee» c'è «**Clona partendo da qui**».
+- **Clone completo:** una copia indipendente, con i suoi dischi. Partendo dalla situazione attuale puoi copiare anche tutte le istantanee.
+- **Clone collegato:** si crea subito e occupa pochissimo, ma continua a usare i dischi dell'originale, che quindi non va eliminata. Nasce sempre da un'istantanea: se parti dalla situazione attuale, VManager la scatta per te.
+- Il clone riceve **nuovi indirizzi di rete (MAC)** e va nella cartella solita delle macchine virtuali, o in un'altra che scegli. Se parti da una VM sospesa, o da un'istantanea con la memoria, nasce sospeso.
+
+![Clone collegato](screenshots/62-clona-collegato.png)
+
+### Esporta in un file .ova
+
+Un file unico con dischi e impostazioni, da conservare o da importare in un altro VirtualBox con «Nuova VM» › «Importa un'appliance». La VM deve essere spenta o sospesa; viene esportata la situazione attuale, senza l'albero delle istantanee e senza la memoria salvata.
+
+![Esportazione](screenshots/63-esporta.png)
+
+- **Sul mio PC:** VManager prepara il file sull'host, lo copia qui e toglie la copia provvisoria. La copia si può interrompere; se invece si rompe a metà, il file pronto resta sull'host e il messaggio dice dove.
+- **Sul computer host:** il file resta lì, nella cartella «VManager\Esportazioni» dell'utente o in un'altra che scegli.
+- Un file che esiste già **sull'host** non viene mai sovrascritto.
+
+![Copia sul PC in corso](screenshots/64-esporta-avanzamento.png)
+
+Mentre clona o esporta, sulla VM non partono altri comandi e su quell'host non partono altri lavori lunghi; la parte svolta da VirtualBox non si può interrompere.
+
 ## Salva stato, scarta stato e reset
 
 - **Salva stato** (il dischetto nella barra, oppure «Salva lo stato» nella finestra «Spegni»): la VM viene chiusa scrivendo sul computer host quello che ha in memoria. Lo stato diventa **Sospesa**, la VM non occupa processore né memoria, e con **Avvia** riparte da dove era, con i programmi aperti. Si può fare anche da una VM in pausa. Con molta memoria può volerci qualche minuto.

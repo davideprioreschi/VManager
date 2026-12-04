@@ -12,7 +12,7 @@ Programma portatile per Windows (un solo `.exe`) che gestisce le macchine virtua
 
 ## Indice
 
-[Cosa fa](#cosa-fa) · [Primo avvio e accesso](#primo-avvio-e-accesso) · [Tutorial](#tutorial) · [Questo PC](#questo-pc) · [Aggiungere un host](#aggiungere-un-host) · [Comandare le VM](#comandare-le-vm) · [Istantanee](#istantanee) · [Nuova macchina virtuale](#nuova-macchina-virtuale) · [Configurare una VM](#configurare-una-vm) · [Monitoraggio](#monitoraggio) · [Schermo, tastiera e mouse](#schermo-tastiera-e-mouse) · [Desktop remoto](#desktop-remoto-rdp) · [Schermo del computer host](#schermo-del-computer-host) · [Tema chiaro e scuro](#tema-chiaro-e-scuro) · [Installazione](#installazione) · [Aggiornamenti](#aggiornamenti) · [Sicurezza](#sicurezza) · [Documentazione](#documentazione)
+[Cosa fa](#cosa-fa) · [Primo avvio e accesso](#primo-avvio-e-accesso) · [Tutorial](#tutorial) · [Questo PC](#questo-pc) · [Aggiungere un host](#aggiungere-un-host) · [Comandare le VM](#comandare-le-vm) · [Istantanee](#istantanee) · [Clonare ed esportare](#clonare-ed-esportare) · [Nuova macchina virtuale](#nuova-macchina-virtuale) · [Configurare una VM](#configurare-una-vm) · [Monitoraggio](#monitoraggio) · [Schermo, tastiera e mouse](#schermo-tastiera-e-mouse) · [Desktop remoto](#desktop-remoto-rdp) · [Schermo del computer host](#schermo-del-computer-host) · [Tema chiaro e scuro](#tema-chiaro-e-scuro) · [Installazione](#installazione) · [Aggiornamenti](#aggiornamenti) · [Sicurezza](#sicurezza) · [Documentazione](#documentazione)
 
 ## Cosa fa
 
@@ -122,6 +122,14 @@ Selezionando una VM, la scheda **Istantanee** mostra l'albero delle sue istantan
 ![Istantanee di una VM](docs/screenshots/56-istantanee.png)
 
 ![Ripristinare un'istantanea](docs/screenshots/58-istantanea-ripristino.png)
+
+## Clonare ed esportare
+
+Sotto il «Riepilogo» di una VM, **Clona** ne fa una copia sullo stesso computer (completa o collegata, anche partendo da un'istantanea) ed **Esporta .ova** la salva in un file unico, sul computer host oppure direttamente sul tuo PC.
+
+![Clonare una VM](docs/screenshots/61-clona.png)
+
+![Esportare in un file .ova](docs/screenshots/63-esporta.png)
 
 ## Salva stato, scarta stato e reset
 
