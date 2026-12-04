@@ -12,7 +12,7 @@ Programma portatile per Windows (un solo `.exe`) che gestisce le macchine virtua
 
 ## Indice
 
-[Cosa fa](#cosa-fa) · [Primo avvio e accesso](#primo-avvio-e-accesso) · [Tutorial](#tutorial) · [Questo PC](#questo-pc) · [Aggiungere un host](#aggiungere-un-host) · [Comandare le VM](#comandare-le-vm) · [Nuova macchina virtuale](#nuova-macchina-virtuale) · [Configurare una VM](#configurare-una-vm) · [Monitoraggio](#monitoraggio) · [Schermo, tastiera e mouse](#schermo-tastiera-e-mouse) · [Desktop remoto](#desktop-remoto-rdp) · [Schermo del computer host](#schermo-del-computer-host) · [Tema chiaro e scuro](#tema-chiaro-e-scuro) · [Installazione](#installazione) · [Aggiornamenti](#aggiornamenti) · [Sicurezza](#sicurezza) · [Documentazione](#documentazione)
+[Cosa fa](#cosa-fa) · [Primo avvio e accesso](#primo-avvio-e-accesso) · [Tutorial](#tutorial) · [Questo PC](#questo-pc) · [Aggiungere un host](#aggiungere-un-host) · [Comandare le VM](#comandare-le-vm) · [Istantanee](#istantanee) · [Nuova macchina virtuale](#nuova-macchina-virtuale) · [Configurare una VM](#configurare-una-vm) · [Monitoraggio](#monitoraggio) · [Schermo, tastiera e mouse](#schermo-tastiera-e-mouse) · [Desktop remoto](#desktop-remoto-rdp) · [Schermo del computer host](#schermo-del-computer-host) · [Tema chiaro e scuro](#tema-chiaro-e-scuro) · [Installazione](#installazione) · [Aggiornamenti](#aggiornamenti) · [Sicurezza](#sicurezza) · [Documentazione](#documentazione)
 
 ## Cosa fa
 
@@ -112,6 +112,14 @@ Dallo stesso pulsante si può **aggiungere una VM che esiste già** (file `.vbox
 ![Aggiungere una VM esistente](docs/screenshots/42-aggiungi-vm.png)
 
 ![Importare un'appliance](docs/screenshots/43-importa.png)
+
+## Istantanee
+
+Selezionando una VM, la scheda **Istantanee** mostra l'albero delle sue istantanee, come in VirtualBox. Si scattano anche a VM accesa (con la memoria), si ripristinano a VM spenta, con la possibilità di salvare prima la situazione attuale, e si possono rinominare ed eliminare.
+
+![Istantanee di una VM](docs/screenshots/56-istantanee.png)
+
+![Ripristinare un'istantanea](docs/screenshots/58-istantanea-ripristino.png)
 
 ## Salva stato, scarta stato e reset
 

@@ -154,6 +154,26 @@ Puoi continuare a usare VManager: nella barra in basso vedi a che punto è, e cl
 - Dopo un'installazione automatica conviene **cambiare la password**: VirtualBox prepara i file di installazione nella cartella della VM e per alcuni sistemi (per esempio Windows) la contengono.
 - Se sul computer host è attivo **Hyper-V**, VirtualBox funziona in modalità ridotta: l'installazione è più lenta e, se resta con lo schermo nero, conviene creare la VM con **1 processore** e aumentarli dopo. VManager te lo segnala nel passo Hardware.
 
+## Istantanee
+
+Un'istantanea fotografa la VM com'è in quel momento: dischi, impostazioni e, se è accesa, anche la memoria. Si trovano selezionando la VM, nella scheda **Istantanee** a destra.
+
+![Istantanee di una VM](screenshots/56-istantanee.png)
+
+- **Scatta un'istantanea:** un nome e, se vuoi, una descrizione. A VM accesa la macchina continua a funzionare mentre la memoria viene salvata, e verso la fine si ferma per qualche secondo; occupa spazio sul computer host quanto la memoria che ha in uso.
+- **L'albero:** ogni istantanea sta sotto quella da cui è nata. «**Stato attuale**» indica da quale discende la VM di adesso. L'icona blu segnala le istantanee che contengono la memoria.
+- **Ripristina** (VM spenta o sospesa): la VM torna com'era. Quello che è cambiato dopo va perso, a meno di lasciare la spunta «**Prima salva la situazione attuale**», che scatta un'altra istantanea prima di tornare indietro. Se l'istantanea contiene la memoria, la VM risulta **sospesa** e con «Avvia» riparte da quel momento.
+- **Rinomina:** cambia nome e descrizione, anche a VM accesa.
+- **Elimina** (VM spenta o sospesa): la VM resta com'è, ma a quel momento non si torna più; VirtualBox unisce i dischi e può volerci diversi minuti. Un'istantanea con **due o più rami** sotto non si può eliminare: prima si tolgono i rami.
+
+![Nuova istantanea a VM accesa](screenshots/57-istantanea-nuova.png)
+
+![Ripristino](screenshots/58-istantanea-ripristino.png)
+
+![Eliminazione](screenshots/59-istantanea-elimina.png)
+
+Mentre un'istantanea si crea, si ripristina o si elimina, sulla VM non partono altri comandi, e chiudendo VManager viene chiesta conferma. Le istantanee **non sono un backup**: stanno sugli stessi dischi della VM.
+
 ## Salva stato, scarta stato e reset
 
 - **Salva stato** (il dischetto nella barra, oppure «Salva lo stato» nella finestra «Spegni»): la VM viene chiusa scrivendo sul computer host quello che ha in memoria. Lo stato diventa **Sospesa**, la VM non occupa processore né memoria, e con **Avvia** riparte da dove era, con i programmi aperti. Si può fare anche da una VM in pausa. Con molta memoria può volerci qualche minuto.
