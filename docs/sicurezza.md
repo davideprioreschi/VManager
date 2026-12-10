@@ -28,6 +28,6 @@ VManager custodisce le credenziali dei tuoi server, quindi la sicurezza è parte
 - Se l'unico utente dimentica la password **non si recupera nulla**: tieni almeno due utenti o una copia esportata.
 - Il file `.vmcfg` non va mai pubblicato.
 - L'`.exe` non è firmato digitalmente: Windows SmartScreen può mostrare un avviso al primo avvio.
-- **Antivirus:** essendo un programma nuovo e non firmato, qualche antivirus può segnalarlo per errore (falso positivo). Dalla 1.18.1 l'`.exe` è costruito con un avviatore proprio, non con quello comune a migliaia di programmi, e questo riduce i falsi allarmi. Dalla 1.18.2, su «Questo PC», i comandi arrivano a Windows in chiaro, senza codifiche né compressioni. L'impronta SHA-256 pubblicata accanto al file permette di verificare che sia quello originale.
+- **Antivirus:** essendo un programma nuovo e non firmato, qualche antivirus può segnalarlo per errore (falso positivo). Dalla 1.18.1 l'`.exe` è costruito con un avviatore proprio, non con quello comune a migliaia di programmi, e questo riduce i falsi allarmi. Dalla 1.18.2, su «Questo PC», i comandi arrivano a Windows in chiaro, senza codifiche né compressioni; dalla 1.18.3 vale anche per gli host collegati via SSH. L'impronta SHA-256 pubblicata accanto al file permette di verificare che sia quello originale.
 
 Per segnalare un problema di sicurezza apri una *Security advisory* privata dalla pagina del repository.
